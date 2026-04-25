@@ -323,3 +323,271 @@ hamburger.addEventListener('click', () => {
   btn.addEventListener('click', search);
   input.addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
 })();
+
+/* ============================================================
+   6. PLATFORMER GAME
+   ============================================================ */
+  (function () {
+    const startBtn          = document.getElementById("start-btn");
+    const canvas            = document.getElementById("canvas");
+    const gameStartScreen   = document.getElementById("game-start-screen");
+    const checkpointScreen  = document.getElementById("game-checkpoint-screen");
+    const checkpointMessage = document.querySelector(".checkpoint-screen-msg");
+    const ctx               = canvas.getContext("2d");
+  
+    const gravity = 0.5;
+    let animFrameId = null;
+    let gameRunning = false;
+    let isCheckpointCollisionDetectionActive = true;
+  
+    // ---- resize canvas to wrapper ----
+    function resizeCanvas() {
+      const wrapper = canvas.parentElement;
+      canvas.width  = wrapper.clientWidth  || 800;
+      canvas.height = wrapper.clientHeight || 500;
+    }
+  
+    const proportionalSize = (size) =>
+      canvas.height < 500 ? Math.ceil((size / 500) * canvas.height) : size;
+  
+    // ---- Classes ----
+    class Player {
+      constructor() {
+        this.position = { x: proportionalSize(10), y: proportionalSize(400) };
+        this.velocity = { x: 0, y: 0 };
+        this.width    = proportionalSize(40);
+        this.height   = proportionalSize(40);
+      }
+      draw() {
+        ctx.fillStyle = "#99c9ff";
+        ctx.fillRect(this.position.x, this.position.y, this.width, this.height);
+      }
+      update() {
+        this.draw();
+        this.position.x += this.velocity.x;
+        this.position.y += this.velocity.y;
+  
+        if (this.position.y + this.height + this.velocity.y <= canvas.height) {
+          if (this.position.y < 0) { this.position.y = 0; this.velocity.y = gravity; }
+          this.velocity.y += gravity;
+        } else {
+          this.velocity.y = 0;
+        }
+  
+        if (this.position.x < this.width) this.position.x = this.width;
+        if (this.position.x >= canvas.width - this.width * 2)
+          this.position.x = canvas.width - this.width * 2;
+      }
+    }
+  
+    class Platform {
+      constructor(x, y) {
+        this.position = { x, y };
+        this.width  = 200;
+        this.height = proportionalSize(40);
+      }
+      draw() {
+        ctx.fillStyle = "#acd157";
+        ctx.fillRect(this.position.x, this.position.y, this.width, this.height);
+      }
+    }
+  
+    class CheckPoint {
+      constructor(x, y) {
+        this.position = { x, y };
+        this.width   = proportionalSize(40);
+        this.height  = proportionalSize(70);
+        this.claimed = false;
+      }
+      draw() {
+        ctx.fillStyle = "#f1be32";
+        ctx.fillRect(this.position.x, this.position.y, this.width, this.height);
+      }
+      claim() {
+        this.width = 0; this.height = 0;
+        this.position.y = Infinity;
+        this.claimed = true;
+      }
+    }
+  
+    // ---- Game state ----
+    let player, platforms, checkpoints;
+    const keys = { rightKey: { pressed: false }, leftKey: { pressed: false } };
+  
+    function buildLevel() {
+      player = new Player();
+      isCheckpointCollisionDetectionActive = true;
+  
+      const platformPositions = [
+        { x: 500,  y: proportionalSize(450) },
+        { x: 700,  y: proportionalSize(400) },
+        { x: 850,  y: proportionalSize(350) },
+        { x: 900,  y: proportionalSize(350) },
+        { x: 1050, y: proportionalSize(150) },
+        { x: 2500, y: proportionalSize(450) },
+        { x: 2900, y: proportionalSize(400) },
+        { x: 3150, y: proportionalSize(350) },
+        { x: 3900, y: proportionalSize(450) },
+        { x: 4200, y: proportionalSize(400) },
+        { x: 4400, y: proportionalSize(200) },
+        { x: 4700, y: proportionalSize(150) },
+      ];
+      platforms = platformPositions.map(p => new Platform(p.x, p.y));
+  
+      const checkpointPositions = [
+        { x: 1170, y: proportionalSize(80)  },
+        { x: 2900, y: proportionalSize(330) },
+        { x: 4800, y: proportionalSize(80)  },
+      ];
+      checkpoints = checkpointPositions.map(c => new CheckPoint(c.x, c.y));
+    }
+  
+    // ---- Animation loop ----
+    function animate() {
+      animFrameId = requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+  
+      platforms.forEach(p => p.draw());
+      checkpoints.forEach(c => c.draw());
+      player.update();
+  
+      if (keys.rightKey.pressed && player.position.x < proportionalSize(400)) {
+        player.velocity.x = 5;
+      } else if (keys.leftKey.pressed && player.position.x > proportionalSize(100)) {
+        player.velocity.x = -5;
+      } else {
+        player.velocity.x = 0;
+        if (keys.rightKey.pressed && isCheckpointCollisionDetectionActive) {
+          platforms.forEach(p => p.position.x -= 5);
+          checkpoints.forEach(c => c.position.x -= 5);
+        } else if (keys.leftKey.pressed && isCheckpointCollisionDetectionActive) {
+          platforms.forEach(p => p.position.x += 5);
+          checkpoints.forEach(c => c.position.x += 5);
+        }
+      }
+  
+      // Platform collision
+      platforms.forEach(platform => {
+        const landRules = [
+          player.position.y + player.height <= platform.position.y,
+          player.position.y + player.height + player.velocity.y >= platform.position.y,
+          player.position.x >= platform.position.x - player.width / 2,
+          player.position.x <= platform.position.x + platform.width - player.width / 3,
+        ];
+        if (landRules.every(r => r)) { player.velocity.y = 0; return; }
+  
+        const sideRules = [
+          player.position.x >= platform.position.x - player.width / 2,
+          player.position.x <= platform.position.x + platform.width - player.width / 3,
+          player.position.y + player.height >= platform.position.y,
+          player.position.y <= platform.position.y + platform.height,
+        ];
+        if (sideRules.every(r => r)) {
+          player.position.y = platform.position.y + player.height;
+          player.velocity.y = gravity;
+        }
+      });
+  
+      // Checkpoint collision
+      checkpoints.forEach((checkpoint, index, arr) => {
+        const rules = [
+          player.position.x >= checkpoint.position.x,
+          player.position.y >= checkpoint.position.y,
+          player.position.y + player.height <= checkpoint.position.y + checkpoint.height,
+          isCheckpointCollisionDetectionActive,
+          player.position.x - player.width <= checkpoint.position.x - checkpoint.width + player.width * 0.9,
+          index === 0 || arr[index - 1].claimed === true,
+        ];
+        if (rules.every(r => r)) {
+          checkpoint.claim();
+          if (index === arr.length - 1) {
+            isCheckpointCollisionDetectionActive = false;
+            showCheckpointScreen("You reached the final checkpoint!");
+            player.velocity.x = 0;
+            player.velocity.y = 0;
+          } else {
+            showCheckpointScreen("Checkpoint reached! Keep going!");
+          }
+        }
+      });
+    }
+  
+    // ---- Player movement ----
+    function movePlayer(key, xVelocity, isPressed) {
+      if (!isCheckpointCollisionDetectionActive) {
+        player.velocity.x = 0; player.velocity.y = 0; return;
+      }
+      switch (key) {
+        case "ArrowLeft":
+          keys.leftKey.pressed = isPressed;
+          if (xVelocity === 0) player.velocity.x = xVelocity;
+          player.velocity.x -= xVelocity;
+          break;
+        case "ArrowUp":
+        case " ":
+        case "Spacebar":
+          player.velocity.y -= 8;
+          break;
+        case "ArrowRight":
+          keys.rightKey.pressed = isPressed;
+          if (xVelocity === 0) player.velocity.x = xVelocity;
+          player.velocity.x += xVelocity;
+          break;
+      }
+    }
+  
+    // ---- UI helpers ----
+    function showCheckpointScreen(msg) {
+      checkpointMessage.textContent = msg;
+      checkpointScreen.style.display = "block";
+      if (isCheckpointCollisionDetectionActive) {
+        setTimeout(() => { checkpointScreen.style.display = "none"; }, 2000);
+      }
+    }
+  
+    function startGame() {
+      resizeCanvas();
+      buildLevel();
+      keys.rightKey.pressed = false;
+      keys.leftKey.pressed  = false;
+      checkpointScreen.style.display = "none";
+      canvas.style.display = "block";
+      gameStartScreen.style.display = "none";
+      gameRunning = true;
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      animate();
+    }
+  
+    function resetGame() {
+      if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+      canvas.style.display  = "none";
+      gameStartScreen.style.display = "block";
+      checkpointScreen.style.display = "none";
+      gameRunning = false;
+    }
+  
+    // ---- Key listeners (only active when game page is shown) ----
+    function onKeyDown({ key }) { if (gameRunning) movePlayer(key, 8, true); }
+    function onKeyUp({ key })   { if (gameRunning) movePlayer(key, 0, false); }
+  
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keyup",   onKeyUp);
+  
+    // ---- Hook into the navigation system ----
+    // When leaving the game page, pause; when entering, show start screen
+    const origGoTo = window.devkitGoTo;   // may not exist yet — patched below
+  
+    // We patch after app.js has defined goTo by hooking the nav links
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (link.dataset.page !== 'game' && gameRunning) resetGame();
+      });
+    });
+    document.querySelectorAll('.tool-card').forEach(card => {
+      card.addEventListener('click', () => {
+        if (card.dataset.page !== 'game' && gameRunning) resetGame();
+      });
+    });
+  
+    startBtn.addEventListener("click", startGame);
+  })();

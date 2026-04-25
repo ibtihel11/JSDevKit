@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DevKit</title>
+  <title>DevKit — Six Tools, One Suite</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -24,6 +24,7 @@
       <li><a href="#" class="nav-link" data-page="phone"><i class="fa-solid fa-phone"></i><span>Phone</span></a></li>
       <li><a href="#" class="nav-link" data-page="cash"><i class="fa-solid fa-cash-register"></i><span>Cash</span></a></li>
       <li><a href="#" class="nav-link" data-page="creature"><i class="fa-solid fa-dragon"></i><span>Creature</span></a></li>
+      <li><a href="#" class="nav-link" data-page="game"><i class="fa-solid fa-gamepad"></i><span>Game</span></a></li>
     </ul>
     <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
   </nav>
@@ -34,9 +35,9 @@
     <!-- HOME -->
     <section class="page active" id="page-home">
       <div class="home-hero">
-        <div class="hero-badge">v1.0 — Five Tools Suite</div>
-        <h1 class="hero-title"><br><em>Developer</em><br>toolkit.</h1>
-        <p class="hero-sub">Five utilities, unified in one sleek application. Built with pure HTML, CSS & JavaScript.</p>
+        <div class="hero-badge">v1.1 — Six Tools Suite</div>
+        <h1 class="hero-title">Your<br><em>developer</em><br>toolkit.</h1>
+        <p class="hero-sub">Six handcrafted utilities, unified in one sleek application. Built with pure HTML, CSS & JavaScript.</p>
         <div class="tool-grid">
           <div class="tool-card" data-page="palindrome">
             <div class="tool-card-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
@@ -67,6 +68,12 @@
             <h3>Creature Search</h3>
             <p>Search the RPG creature API and explore base stats.</p>
             <span class="tool-card-cta">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="tool-card" data-page="game">
+            <div class="tool-card-icon"><i class="fa-solid fa-gamepad"></i></div>
+            <h3>Platformer Game</h3>
+            <p>Navigate the Code Warrior through platforms to reach all three checkpoints.</p>
+            <span class="tool-card-cta">Play <i class="fa-solid fa-arrow-right"></i></span>
           </div>
         </div>
       </div>
@@ -235,8 +242,36 @@
       </div>
     </section>
 
+    <!-- PLATFORMER GAME -->
+    <section class="page" id="page-game">
+      <div class="tool-header">
+        <div class="tool-icon-lg"><i class="fa-solid fa-gamepad"></i></div>
+        <div>
+          <h2>Code Warrior Platformer</h2>
+          <p class="tool-desc">Use arrow keys to move and spacebar (or ↑) to jump. Reach all three yellow checkpoints to win.</p>
+        </div>
+      </div>
+      <div class="game-wrapper">
+        <div class="start-screen" id="game-start-screen">
+          <h1 class="main-title">freeCodeCamp Code Warrior</h1>
+          <p class="game-instructions">Help the main player navigate to the yellow checkpoints.</p>
+          <p class="game-instructions">Use the keyboard arrows to move the player around.</p>
+          <p class="game-instructions">You can also use the spacebar to jump.</p>
+          <div class="game-btn-container">
+            <button class="game-btn" id="start-btn">Start Game</button>
+          </div>
+        </div>
+        <div class="checkpoint-screen" id="game-checkpoint-screen">
+          <h2>Congrats!</h2>
+          <p class="checkpoint-screen-msg">You reached a checkpoint!</p>
+        </div>
+        <canvas id="canvas"></canvas>
+      </div>
+    </section>
+
   </main>
 
   <script src="app.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>
