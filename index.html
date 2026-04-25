@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevKit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon"><i class="fa-solid fa-terminal"></i></span>
+      <span class="brand-name">DevKit</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="nav-link active" data-page="home"><i class="fa-solid fa-house-chimney"></i><span>Home</span></a></li>
+      <li><a href="#" class="nav-link" data-page="palindrome"><i class="fa-solid fa-arrow-right-arrow-left"></i><span>Palindrome</span></a></li>
+      <li><a href="#" class="nav-link" data-page="roman"><i class="fa-solid fa-landmark"></i><span>Roman</span></a></li>
+      <li><a href="#" class="nav-link" data-page="phone"><i class="fa-solid fa-phone"></i><span>Phone</span></a></li>
+      <li><a href="#" class="nav-link" data-page="cash"><i class="fa-solid fa-cash-register"></i><span>Cash</span></a></li>
+      <li><a href="#" class="nav-link" data-page="creature"><i class="fa-solid fa-dragon"></i><span>Creature</span></a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+  </nav>
+
+  <!-- PAGES -->
+  <main>
+
+    <!-- HOME -->
+    <section class="page active" id="page-home">
+      <div class="home-hero">
+        <div class="hero-badge">v1.0 — Five Tools Suite</div>
+        <h1 class="hero-title"><br><em>Developer</em><br>toolkit.</h1>
+        <p class="hero-sub">Five utilities, unified in one sleek application. Built with pure HTML, CSS & JavaScript.</p>
+        <div class="tool-grid">
+          <div class="tool-card" data-page="palindrome">
+            <div class="tool-card-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
+            <h3>Palindrome</h3>
+            <p>Check if any text reads the same forwards and backwards.</p>
+            <span class="tool-card-cta">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="tool-card" data-page="roman">
+            <div class="tool-card-icon"><i class="fa-solid fa-landmark"></i></div>
+            <h3>Roman Numeral</h3>
+            <p>Convert any integer (1–3999) into its Roman numeral form.</p>
+            <span class="tool-card-cta">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="tool-card" data-page="phone">
+            <div class="tool-card-icon"><i class="fa-solid fa-phone"></i></div>
+            <h3>Phone Validator</h3>
+            <p>Validate whether a number matches the US phone format.</p>
+            <span class="tool-card-cta">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="tool-card" data-page="cash">
+            <div class="tool-card-icon"><i class="fa-solid fa-cash-register"></i></div>
+            <h3>Cash Register</h3>
+            <p>Simulate a cash register and calculate exact change due.</p>
+            <span class="tool-card-cta">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="tool-card" data-page="creature">
+            <div class="tool-card-icon"><i class="fa-solid fa-dragon"></i></div>
+            <h3>Creature Search</h3>
+            <p>Search the RPG creature API and explore base stats.</p>
+            <span class="tool-card-cta">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PALINDROME -->
+    <section class="page" id="page-palindrome">
+      <div class="tool-header">
+        <div class="tool-icon-lg"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
+        <div>
+          <h2>Palindrome Checker</h2>
+          <p class="tool-desc">A palindrome reads identically forward and backward, ignoring case, spaces, and punctuation.</p>
+        </div>
+      </div>
+      <div class="card">
+        <label class="field-label" for="pal-input">Enter text to check</label>
+        <div class="input-row">
+          <input type="text" id="pal-input" placeholder="e.g. racecar, A man a plan a canal Panama…">
+          <button id="pal-btn"><i class="fa-solid fa-magnifying-glass"></i> Check</button>
+        </div>
+        <div id="pal-result" class="result-box hidden"></div>
+        <div class="info-tip"><i class="fa-solid fa-circle-info"></i> Punctuation and spacing are ignored during comparison.</div>
+      </div>
+    </section>
+
+    <!-- ROMAN NUMERAL -->
+    <section class="page" id="page-roman">
+      <div class="tool-header">
+        <div class="tool-icon-lg"><i class="fa-solid fa-landmark"></i></div>
+        <div>
+          <h2>Roman Numeral Converter</h2>
+          <p class="tool-desc">Convert any whole number between 1 and 3999 into classical Roman numerals.</p>
+        </div>
+      </div>
+      <div class="card">
+        <label class="field-label" for="roman-input">Enter a number (1 – 3999)</label>
+        <div class="input-row">
+          <input type="number" id="roman-input" placeholder="e.g. 2024">
+          <button id="roman-btn"><i class="fa-solid fa-rotate"></i> Convert</button>
+        </div>
+        <div id="roman-result" class="result-box hidden"></div>
+        <div class="info-tip"><i class="fa-solid fa-circle-info"></i> Numbers outside 1–3999 cannot be represented in standard Roman numerals.</div>
+      </div>
+    </section>
+
+    <!-- PHONE VALIDATOR -->
+    <section class="page" id="page-phone">
+      <div class="tool-header">
+        <div class="tool-icon-lg"><i class="fa-solid fa-phone"></i></div>
+        <div>
+          <h2>US Phone Validator</h2>
+          <p class="tool-desc">Check whether a phone number matches a valid United States format.</p>
+        </div>
+      </div>
+      <div class="card">
+        <label class="field-label" for="phone-input">Enter a phone number</label>
+        <div class="input-row">
+          <input type="text" id="phone-input" placeholder="e.g. (555) 555-5555 or 1 555-555-5555">
+          <button id="phone-check-btn"><i class="fa-solid fa-shield-halved"></i> Validate</button>
+        </div>
+        <div id="phone-result" class="result-box hidden"></div>
+        <button id="phone-clear-btn" class="btn-secondary"><i class="fa-solid fa-eraser"></i> Clear</button>
+        <div class="info-tip"><i class="fa-solid fa-circle-info"></i> Accepted formats: 555-555-5555 · (555)555-5555 · 1 555 555 5555 · etc.</div>
+      </div>
+    </section>
+
+    <!-- CASH REGISTER -->
+    <section class="page" id="page-cash">
+      <div class="tool-header">
+        <div class="tool-icon-lg"><i class="fa-solid fa-cash-register"></i></div>
+        <div>
+          <h2>Cash Register</h2>
+          <p class="tool-desc">Enter the cash the customer provides and the register will calculate the exact change.</p>
+        </div>
+      </div>
+      <div class="card cash-layout">
+        <div class="cash-left">
+          <div class="price-badge">Price: <strong id="cash-price-display">$19.50</strong></div>
+          <label class="field-label" for="cash-input">Cash from customer</label>
+          <div class="input-row">
+            <input type="number" id="cash-input" placeholder="e.g. 20.00">
+            <button id="cash-btn"><i class="fa-solid fa-coins"></i> Purchase</button>
+          </div>
+          <div id="cash-change-due" class="result-box hidden"></div>
+        </div>
+        <div class="cash-right">
+          <h3 class="drawer-title"><i class="fa-solid fa-vault"></i> Change in Drawer</h3>
+          <ul class="drawer-list" id="drawer-list">
+            <li><span>Pennies</span><span id="d-penny">$0.00</span></li>
+            <li><span>Nickels</span><span id="d-nickel">$0.00</span></li>
+            <li><span>Dimes</span><span id="d-dime">$0.00</span></li>
+            <li><span>Quarters</span><span id="d-quarter">$0.00</span></li>
+            <li><span>Ones</span><span id="d-one">$0.00</span></li>
+            <li><span>Fives</span><span id="d-five">$0.00</span></li>
+            <li><span>Tens</span><span id="d-ten">$0.00</span></li>
+            <li><span>Twenties</span><span id="d-twenty">$0.00</span></li>
+            <li><span>Hundreds</span><span id="d-hundred">$0.00</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREATURE SEARCH -->
+    <section class="page" id="page-creature">
+      <div class="tool-header">
+        <div class="tool-icon-lg"><i class="fa-solid fa-dragon"></i></div>
+        <div>
+          <h2>RPG Creature Search</h2>
+          <p class="tool-desc">Search by creature name or ID to explore its stats and profile from the RPG Creature API.</p>
+        </div>
+      </div>
+      <div class="card">
+        <label class="field-label" for="creature-input">Creature name or ID</label>
+        <div class="input-row">
+          <input type="text" id="creature-input" placeholder="e.g. pikachu or 25">
+          <button id="creature-btn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+        </div>
+      </div>
+      <div id="creature-result-area" class="creature-result hidden">
+        <div class="creature-card">
+          <div id="cr-img-wrap"></div>
+          <div class="cr-info">
+            <h3 id="cr-name"></h3>
+            <span id="cr-id" class="cr-badge"></span>
+            <div class="cr-meta">
+              <span><i class="fa-solid fa-weight-scale"></i> <span id="cr-weight"></span></span>
+              <span><i class="fa-solid fa-ruler-vertical"></i> <span id="cr-height"></span></span>
+            </div>
+            <div id="cr-types" class="cr-types"></div>
+            <p id="cr-special-name" class="cr-special-name"></p>
+            <p id="cr-special-desc" class="cr-special-desc"></p>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-block">
+            <div class="stat-label">HP</div>
+            <div class="stat-bar-wrap"><div class="stat-bar" id="sb-hp"></div></div>
+            <div class="stat-value" id="sv-hp"></div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-label">Attack</div>
+            <div class="stat-bar-wrap"><div class="stat-bar" id="sb-atk"></div></div>
+            <div class="stat-value" id="sv-atk"></div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-label">Defense</div>
+            <div class="stat-bar-wrap"><div class="stat-bar" id="sb-def"></div></div>
+            <div class="stat-value" id="sv-def"></div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-label">Sp. Attack</div>
+            <div class="stat-bar-wrap"><div class="stat-bar" id="sb-spa"></div></div>
+            <div class="stat-value" id="sv-spa"></div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-label">Sp. Defense</div>
+            <div class="stat-bar-wrap"><div class="stat-bar" id="sb-spd"></div></div>
+            <div class="stat-value" id="sv-spd"></div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-label">Speed</div>
+            <div class="stat-bar-wrap"><div class="stat-bar" id="sb-spe"></div></div>
+            <div class="stat-value" id="sv-spe"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
